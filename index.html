@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talleres PAIEP — Programación semanal</title>
+  <meta name="description" content="Programación semanal de talleres PAIEP, USACH.">
+  <style>
+    :root {
+      --azul: #12355b;
+      --azul-claro: #e8eef6;
+      --acento: #c8a24a;
+      --texto: #1c2430;
+      --susp: #9b1c1c;
+      --ok: #1d6b3a;
+      --radio: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background: #f5f7fa;
+      line-height: 1.45;
+    }
+    header {
+      background: var(--azul);
+      color: #fff;
+      padding: 1.2rem 1rem 1.4rem;
+    }
+    header .contenedor { max-width: 980px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 1.35rem; letter-spacing: .2px; }
+    header p { margin: .35rem 0 0; opacity: .85; font-size: .9rem; }
+    main { max-width: 980px; margin: 0 auto; padding: 1rem; }
+    .banner {
+      background: #fff;
+      border-left: 4px solid var(--acento);
+      border-radius: var(--radio);
+      padding: .9rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    .banner h2 { margin: 0 0 .25rem; font-size: 1rem; }
+    .banner ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
+    .banner li { margin: .15rem 0; }
+    .filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .filtros select, .filtros button {
+      font: inherit; padding: .45rem .6rem;
+      border: 1px solid #c7d2e0; border-radius: 8px; background: #fff;
+    }
+    .filtros button { cursor: pointer; }
+    .filtros button[aria-pressed="true"] { background: var(--azul); color: #fff; border-color: var(--azul); }
+    .dia { margin: 1.4rem 0 .5rem; font-size: 1.05rem; color: var(--azul); }
+    .taller {
+      background: #fff;
+      border-radius: var(--radio);
+      padding: .9rem 1rem;
+      margin-bottom: .7rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      border-left: 4px solid var(--azul-claro);
+    }
+    .taller.suspendido { border-left-color: var(--susp); background: #fdf3f3; }
+    .taller.cancelado { border-left-color: var(--susp); background: #fdf3f3; opacity: .85; }
+    .taller h3 { margin: 0 0 .15rem; font-size: 1rem; }
+    .taller .meta { font-size: .85rem; color: #4a5568; display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .25rem 0; }
+    .taller .desc { font-size: .9rem; margin: .35rem 0; }
+    .taller .acciones { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; }
+    .chip {
+      display: inline-block; font-size: .75rem; padding: .12rem .5rem;
+      border-radius: 999px; background: var(--azul-claro); color: var(--azul);
+      font-weight: 600;
+    }
+    .chip.susp { background: #fbe0e0; color: var(--susp); }
+    .chip.online { background: #e3f1fb; color: #0b5c8a; }
+    .chip.presencial { background: #e7f4ec; color: var(--ok); }
+    .boton {
+      display: inline-block; text-decoration: none; font-size: .85rem;
+      padding: .4rem .7rem; border-radius: 8px;
+      background: var(--azul); color: #fff;
+    }
+    .boton.secundario { background: var(--azul-claro); color: var(--azul); }
+    .vacio { text-align: center; padding: 2.5rem 1rem; color: #556; background:#fff; border-radius: var(--radio); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); border: 0;
+    }
+    footer { max-width: 980px; margin: 1rem auto 2rem; padding: 0 1rem; font-size: .78rem; color: #6b7280; }
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.15rem; }
+      main { padding: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <h1>Talleres PAIEP</h1>
+      <p>Programación semanal · Universidad de Santiago de Chile</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner" id="banner" hidden>
+      <h2 id="banner-titulo"></h2>
+      <p id="banner-mensaje"></p>
+      <ul id="banner-novedades"></ul>
+    </section>
+
+    <div class="filtros">
+      <label for="filtro-area" class="sr-only">Área</label>
+      <select id="filtro-area" aria-label="Filtrar por área"></select>
+      <label for="filtro-modalidad" class="sr-only">Modalidad</label>
+      <select id="filtro-modalidad" aria-label="Filtrar por modalidad">
+        <option value="">Todas las modalidades</option>
+        <option value="Presencial">Presencial</option>
+        <option value="Online">Online</option>
+        <option value="Híbrida">Híbrida</option>
+      </select>
+      <button id="filtro-vigentes" type="button" aria-pressed="false">Ocultar suspendidos</button>
+    </div>
+
+    <div id="lista" aria-live="polite"></div>
+    <div class="vacio" id="vacio" hidden>No hay talleres que coincidan con el filtro.</div>
+  </main>
+
+  <footer>
+    <p>
+      Información generada automáticamente desde la planilla de talleres.
+      Última actualización: <span id="actualizado">sin datos</span>.
+      Ante cualquier duda, contacta a PAIEP.
+    </p>
+  </footer>
+
+  <!-- data.js lo genera el backend (T19); si falta, se muestra un aviso. -->
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const DATOS = (typeof window !== "undefined" && window.SAAP) || null;
+      const lista = document.getElementById("lista");
+      const vacio = document.getElementById("vacio");
+
+      function crear(tag, clases, texto) {
+        const el = document.createElement(tag);
+        if (clases) el.className = clases;
+        if (texto != null) el.textContent = texto;
+        return el;
+      }
+
+      function formatearFecha(iso) {
+        if (!iso) return "Fecha por confirmar";
+        const [a, m, d] = iso.split("-").map(Number);
+        return new Date(a, m - 1, d).toLocaleDateString("es-CL", {
+          weekday: "long", day: "numeric", month: "long"
+        });
+      }
+
+      function hora(hhmmss) { return (hhmmss || "").slice(0, 5); }
+
+      function esInactivo(t) { return t.estado === "Suspendido" || t.estado === "Cancelado"; }
+
+      function renderBanner(banner) {
+        if (!banner || !banner.mensaje) return;
+        document.getElementById("banner-titulo").textContent = banner.titulo || "Novedades";
+        document.getElementById("banner-mensaje").textContent = banner.mensaje;
+        const ul = document.getElementById("banner-novedades");
+        ul.textContent = "";
+        (banner.novedades || []).forEach(function (n) {
+          ul.appendChild(crear("li", null, n.texto));
+        });
+        document.getElementById("banner").hidden = false;
+      }
+
+      function renderTarjeta(t) {
+        const articulo = crear("article", "taller");
+        if (t.estado === "Suspendido") articulo.classList.add("suspendido");
+        if (t.estado === "Cancelado") articulo.classList.add("cancelado");
+
+        articulo.appendChild(crear("h3", null, t.nombre));
+        const meta = crear("div", "meta");
+        meta.appendChild(crear("span", null, (t.area || "Área por confirmar") + " · " + (t.dia || "")));
+        meta.appendChild(crear("span", null, hora(t.hora_inicio) + "–" + hora(t.hora_fin)));
+        meta.appendChild(crear("span", null, t.modalidad === "Online" ? "Online" : (t.sala || "Sala por confirmar")));
+        articulo.appendChild(meta);
+
+        if (t.descripcion) articulo.appendChild(crear("p", "desc", t.descripcion));
+
+        const chips = crear("div", "acciones");
+        if (t.modalidad) {
+          const clase = t.modalidad === "Online" ? "chip online" : (t.modalidad === "Presencial" ? "chip presencial" : "chip");
+          chips.appendChild(crear("span", clase, t.modalidad));
+        }
+        if (t.estado && t.estado !== "Vigente") {
+          chips.appendChild(crear("span", "chip susp", t.estado));
+        }
+        if (t.link && !esInactivo(t)) {
+          const enlace = crear("a", "boton", "Unirse al taller");
+          enlace.href = t.link;
+          enlace.target = "_blank";
+          enlace.rel = "noopener noreferrer";
+          chips.appendChild(enlace);
+        }
+        articulo.appendChild(chips);
+        return articulo;
+      }
+
+      function aplicarFiltros() {
+        if (!DATOS) return;
+        const area = document.getElementById("filtro-area").value;
+        const modalidad = document.getElementById("filtro-modalidad").value;
+        const ocultarSuspendidos = document.getElementById("filtro-vigentes").getAttribute("aria-pressed") === "true";
+
+        const talleres = DATOS.talleres.filter(function (t) {
+          if (area && t.area !== area) return false;
+          if (modalidad && t.modalidad !== modalidad) return false;
+          if (ocultarSuspendidos && esInactivo(t)) return false;
+          return true;
+        });
+
+        lista.textContent = "";
+        vacio.hidden = talleres.length > 0;
+
+        const porFecha = new Map();
+        talleres.forEach(function (t) {
+          const clave = t.fecha || "sin-fecha";
+          if (!porFecha.has(clave)) porFecha.set(clave, []);
+          porFecha.get(clave).push(t);
+        });
+
+        Array.from(porFecha.keys()).sort().forEach(function (fecha) {
+          const grupo = porFecha.get(fecha);
+          lista.appendChild(crear("h2", "dia", formatearFecha(fecha === "sin-fecha" ? null : fecha)));
+          grupo
+            .slice()
+            .sort(function (a, b) { return (a.hora_inicio || "").localeCompare(b.hora_inicio || ""); })
+            .forEach(function (t) { lista.appendChild(renderTarjeta(t)); });
+        });
+      }
+
+      if (!DATOS) {
+        vacio.hidden = false;
+        vacio.textContent = "La programación aún no está disponible. Vuelve a intentarlo más tarde.";
+        return;
+      }
+
+      renderBanner(DATOS.banner);
+      document.getElementById("actualizado").textContent =
+        DATOS.generadoEn ? new Date(DATOS.generadoEn).toLocaleString("es-CL") : "sin datos";
+
+      const areas = Array.from(new Set(DATOS.talleres.map(function (t) { return t.area; }).filter(Boolean))).sort();
+      const selectArea = document.getElementById("filtro-area");
+      selectArea.appendChild(new Option("Todas las áreas", ""));
+      areas.forEach(function (area) { selectArea.appendChild(new Option(area, area)); });
+
+      selectArea.addEventListener("change", aplicarFiltros);
+      document.getElementById("filtro-modalidad").addEventListener("change", aplicarFiltros);
+      document.getElementById("filtro-vigentes").addEventListener("click", function (evento) {
+        const boton = evento.currentTarget;
+        boton.setAttribute("aria-pressed", boton.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        aplicarFiltros();
+      });
+
+      aplicarFiltros();
+    })();
+  </script>
+</body>
+</html>
