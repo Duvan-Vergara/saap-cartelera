@@ -4,11 +4,11 @@
  */
 const SCHEMA_VERSION = "0.1";
 const HASH = "e0228fa3f51f6181491ffe46c326bb789443c18d6d1dbd1e07b5d145bf9968d1";
-const GENERADO_EN = "2026-12-14T02:24:52Z";
+const GENERADO_EN = "2026-12-27T04:08:45Z";
 
 const BANNER = {
   "titulo": "Novedades de la semana",
-  "mensaje": "Actualización de la cartelera: se suman 4 talleres.",
+  "mensaje": "Esta semana se suman Taller de Lectura Académica, Taller de Física Introductoria, Taller de Química Online y Taller de Escritura.",
   "novedades": [
     {
       "tipo": "alta",
