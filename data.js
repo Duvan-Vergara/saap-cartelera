@@ -1,18 +1,18 @@
 /* data.js generado automáticamente por SAAP — NO EDITAR A MANO.
  * Fuente: planilla de talleres PAIEP. schemaVersion 0.1.
- * Hash canónico: 42a6003965896b701a029c3643bd81733d50a6214b6239415a60b0bde39d3f07
+ * Hash canónico: 2cddc9db4f02e850950dbefdc7a2171b8cbd56a74531d104f14801ba950e302a
  */
 const SCHEMA_VERSION = "0.1";
-const HASH = "42a6003965896b701a029c3643bd81733d50a6214b6239415a60b0bde39d3f07";
-const GENERADO_EN = "2026-12-30T17:32:26Z";
+const HASH = "2cddc9db4f02e850950dbefdc7a2171b8cbd56a74531d104f14801ba950e302a";
+const GENERADO_EN = "2026-12-30T17:42:37Z";
 
 const BANNER = {
   "titulo": "Novedades de la semana",
-  "mensaje": "Actualización de la cartelera: se suma 1 taller.",
+  "mensaje": "Esta semana se suma Biologia 1.",
   "novedades": [
     {
       "tipo": "alta",
-      "texto": "Se suma MateManiac (Matemática, 2027-01-14 16:55–18:15)."
+      "texto": "Se suma Biologia 1 (Biología, 2027-01-21 11:25–12:45)."
     }
   ]
 };
@@ -64,6 +64,22 @@ const TALLERES = [
     "modalidad": "Presencial",
     "link": null,
     "sala": "Sala N°13 PAIEP",
+    "estado": "Vigente"
+  },
+  {
+    "area": "Biología",
+    "nombre": "Biologia 1",
+    "tutor": "martin",
+    "destinatarios": "Facultad de Ciencia",
+    "descripcion": "Biologia para principiantes",
+    "semana": 12,
+    "fecha": "2027-01-21",
+    "dia": "Jueves",
+    "hora_inicio": "11:25:00",
+    "hora_fin": "12:45:00",
+    "modalidad": "Presencial",
+    "link": null,
+    "sala": "Sala N°22 PAIEP",
     "estado": "Vigente"
   },
   {
