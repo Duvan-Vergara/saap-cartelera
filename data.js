@@ -1,42 +1,18 @@
 /* data.js generado automáticamente por SAAP — NO EDITAR A MANO.
  * Fuente: planilla de talleres PAIEP. schemaVersion 0.1.
- * Hash canónico: af0063910933eaad4eb4ac262ed5f1ddb177bed5aae16ab8fc77ef819160d63b
+ * Hash canónico: 42a6003965896b701a029c3643bd81733d50a6214b6239415a60b0bde39d3f07
  */
 const SCHEMA_VERSION = "0.1";
-const HASH = "af0063910933eaad4eb4ac262ed5f1ddb177bed5aae16ab8fc77ef819160d63b";
-const GENERADO_EN = "2026-12-30T17:19:30Z";
+const HASH = "42a6003965896b701a029c3643bd81733d50a6214b6239415a60b0bde39d3f07";
+const GENERADO_EN = "2026-12-30T17:32:26Z";
 
 const BANNER = {
   "titulo": "Novedades de la semana",
-  "mensaje": "Actualización de la cartelera: se suman 7 talleres.",
+  "mensaje": "Actualización de la cartelera: se suma 1 taller.",
   "novedades": [
     {
       "tipo": "alta",
-      "texto": "Se suma ¿Cómo equilibrar mi vida académica y personal? - Organización y planificación del tiempo (AOS, 2026-09-23 11:25–12:45)."
-    },
-    {
-      "tipo": "alta",
-      "texto": "Se suma Picooo (Biología, 2027-09-23 16:55–18:15)."
-    },
-    {
-      "tipo": "alta",
-      "texto": "Se suma Coran (Biología, 2027-09-24 18:45–20:05)."
-    },
-    {
-      "tipo": "alta",
-      "texto": "Se suma Coran 2 (Biología, 2027-09-28 18:45–20:05)."
-    },
-    {
-      "tipo": "alta",
-      "texto": "Se suma Coran 3 (Biología, 2027-09-29 18:45–20:05)."
-    },
-    {
-      "tipo": "alta",
-      "texto": "Se suma Coran 4 (Biología, 2027-09-30 18:45–20:05)."
-    },
-    {
-      "tipo": "alta",
-      "texto": "Se suma Filo-Sofia (Humanidades y Ciencias Sociales, 2027-01-07 13:45–15:05)."
+      "texto": "Se suma MateManiac (Matemática, 2027-01-14 16:55–18:15)."
     }
   ]
 };
@@ -72,6 +48,22 @@ const TALLERES = [
     "modalidad": "Presencial",
     "link": null,
     "sala": "Sala reuniones PAIEP",
+    "estado": "Vigente"
+  },
+  {
+    "area": "Matemática",
+    "nombre": "MateManiac",
+    "tutor": "Jose",
+    "destinatarios": "Facultad de Ciencia",
+    "descripcion": "Matematicas Loccas",
+    "semana": 20,
+    "fecha": "2027-01-14",
+    "dia": "Jueves",
+    "hora_inicio": "16:55:00",
+    "hora_fin": "18:15:00",
+    "modalidad": "Presencial",
+    "link": null,
+    "sala": "Sala N°13 PAIEP",
     "estado": "Vigente"
   },
   {
