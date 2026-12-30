@@ -1,14 +1,14 @@
 /* data.js generado automáticamente por SAAP — NO EDITAR A MANO.
  * Fuente: planilla de talleres PAIEP. schemaVersion 0.1.
- * Hash canónico: 8a3a31bb250cc199a1665de2d884ef1f174b2c60e1e6ebcd9bc80f3311ae7cb9
+ * Hash canónico: af0063910933eaad4eb4ac262ed5f1ddb177bed5aae16ab8fc77ef819160d63b
  */
 const SCHEMA_VERSION = "0.1";
-const HASH = "8a3a31bb250cc199a1665de2d884ef1f174b2c60e1e6ebcd9bc80f3311ae7cb9";
-const GENERADO_EN = "2026-12-30T02:24:08Z";
+const HASH = "af0063910933eaad4eb4ac262ed5f1ddb177bed5aae16ab8fc77ef819160d63b";
+const GENERADO_EN = "2026-12-30T17:19:30Z";
 
 const BANNER = {
   "titulo": "Novedades de la semana",
-  "mensaje": "Esta semana se suman nuevos talleres como ¿Cómo equilibrar mi vida académica y personal? - Organización y planificación del tiempo, Picooo, Coran, Coran 2, Coran 3 y Coran 4.",
+  "mensaje": "Actualización de la cartelera: se suman 7 talleres.",
   "novedades": [
     {
       "tipo": "alta",
@@ -33,6 +33,10 @@ const BANNER = {
     {
       "tipo": "alta",
       "texto": "Se suma Coran 4 (Biología, 2027-09-30 18:45–20:05)."
+    },
+    {
+      "tipo": "alta",
+      "texto": "Se suma Filo-Sofia (Humanidades y Ciencias Sociales, 2027-01-07 13:45–15:05)."
     }
   ]
 };
@@ -52,6 +56,22 @@ const TALLERES = [
     "modalidad": "Presencial",
     "link": null,
     "sala": "Sala N°12 PAIEP",
+    "estado": "Vigente"
+  },
+  {
+    "area": "Humanidades y Ciencias Sociales",
+    "nombre": "Filo-Sofia",
+    "tutor": "Sofiaa",
+    "destinatarios": "Programa Bachillerato",
+    "descripcion": "Filosofar filosofando con fidelidad",
+    "semana": 38,
+    "fecha": "2027-01-07",
+    "dia": "Jueves",
+    "hora_inicio": "13:45:00",
+    "hora_fin": "15:05:00",
+    "modalidad": "Presencial",
+    "link": null,
+    "sala": "Sala reuniones PAIEP",
     "estado": "Vigente"
   },
   {
