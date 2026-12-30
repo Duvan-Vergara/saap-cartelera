@@ -4,11 +4,11 @@
  */
 const SCHEMA_VERSION = "0.1";
 const HASH = "8a3a31bb250cc199a1665de2d884ef1f174b2c60e1e6ebcd9bc80f3311ae7cb9";
-const GENERADO_EN = "2026-12-28T21:26:01Z";
+const GENERADO_EN = "2026-12-30T02:24:08Z";
 
 const BANNER = {
   "titulo": "Novedades de la semana",
-  "mensaje": "Actualización de la cartelera: se suman 6 talleres; se retiran 4 talleres.",
+  "mensaje": "Esta semana se suman nuevos talleres como ¿Cómo equilibrar mi vida académica y personal? - Organización y planificación del tiempo, Picooo, Coran, Coran 2, Coran 3 y Coran 4.",
   "novedades": [
     {
       "tipo": "alta",
@@ -33,14 +33,6 @@ const BANNER = {
     {
       "tipo": "alta",
       "texto": "Se suma Coran 4 (Biología, 2027-09-30 18:45–20:05)."
-    },
-    {
-      "tipo": "baja",
-      "texto": "Se retira Taller de Lectura Académica (AOS, 2026-12-14 10:00–11:20)."
-    },
-    {
-      "tipo": "baja",
-      "texto": "Se retira Taller de Física Introductoria (Física, 2026-12-15 11:25–12:45)."
     }
   ]
 };
